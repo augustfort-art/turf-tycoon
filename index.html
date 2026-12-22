@@ -287,8 +287,8 @@ body.tv .rv-res{position:static;transform:none;width:auto;max-height:none;margin
 <nav id="tabs"></nav>
 <div id="modal" class="hidden"><div class="sheet"><div class="sheet-h"><button id="back" aria-label="Back">‹</button><span class="sheet-t"></span><button class="x" aria-label="Close">✕</button></div><div class="sheet-b"></div></div></div>
 <div id="toast"></div>
-<script>const APP_VER = 'v103';
-const APP_BUILD = 'v103 · 2026-12-22';
+<script>const APP_VER = 'v104';
+const APP_BUILD = 'v104 · 2026-12-22';
 // lz-string 1.5.0, (c) 2013 pieroxy, MIT License: used to store undo and snapshots at about a fifth of the size
 var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",e={};function t(r,o){if(!e[r]){e[r]={};for(var n=0;n<r.length;n++)e[r][r.charAt(n)]=n}return e[r][o]}var i={compressToBase64:function(r){if(null==r)return"";var n=i._compress(r,6,function(r){return o.charAt(r)});switch(n.length%4){default:case 0:return n;case 1:return n+"===";case 2:return n+"==";case 3:return n+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(n){return t(o,r.charAt(n))})},compressToUTF16:function(o){return null==o?"":i._compress(o,15,function(o){return r(o+32)})+" "},decompressFromUTF16:function(r){return null==r?"":""==r?null:i._decompress(r.length,16384,function(o){return r.charCodeAt(o)-32})},compressToUint8Array:function(r){for(var o=i.compress(r),n=new Uint8Array(2*o.length),e=0,t=o.length;e<t;e++){var s=o.charCodeAt(e);n[2*e]=s>>>8,n[2*e+1]=s%256}return n},decompressFromUint8Array:function(o){if(null==o)return i.decompress(o);for(var n=new Array(o.length/2),e=0,t=n.length;e<t;e++)n[e]=256*o[2*e]+o[2*e+1];var s=[];return n.forEach(function(o){s.push(r(o))}),i.decompress(s.join(""))},compressToEncodedURIComponent:function(r){return null==r?"":i._compress(r,6,function(r){return n.charAt(r)})},decompressFromEncodedURIComponent:function(r){return null==r?"":""==r?null:(r=r.replace(/ /g,"+"),i._decompress(r.length,32,function(o){return t(n,r.charAt(o))}))},compress:function(o){return i._compress(o,16,function(o){return r(o)})},_compress:function(r,o,n){if(null==r)return"";var e,t,i,s={},u={},a="",p="",c="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<r.length;i+=1)if(a=r.charAt(i),Object.prototype.hasOwnProperty.call(s,a)||(s[a]=f++,u[a]=!0),p=c+a,Object.prototype.hasOwnProperty.call(s,p))c=p;else{if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++),s[p]=f++,c=String(a)}if(""!==c){if(Object.prototype.hasOwnProperty.call(u,c)){if(c.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==o-1?(v=0,d.push(n(m)),m=0):v++;for(t=c.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=c.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}0==--l&&(l=Math.pow(2,h),h++),delete u[c]}else for(t=s[c],e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;0==--l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==o-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==o-1){d.push(n(m));break}v++}return d.join("")},decompress:function(r){return null==r?"":""==r?null:i._decompress(r.length,32768,function(o){return r.charCodeAt(o)})},_decompress:function(o,n,e){var t,i,s,u,a,p,c,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,a=Math.pow(2,2),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;c=r(s);break;case 2:return""}for(l[3]=c,i=c,v.push(c);;){if(g.index>o)return"";for(s=0,a=Math.pow(2,d),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;switch(c=s){case 0:for(s=0,a=Math.pow(2,8),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 1:for(s=0,a=Math.pow(2,16),p=1;p!=a;)u=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(u>0?1:0)*p,p<<=1;l[h++]=r(s),c=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[c])m=l[c];else{if(c!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),i=m,0==--f&&(f=Math.pow(2,d),d++)}}};return i}();
 
@@ -616,7 +616,7 @@ function newGame(opts) {
     diff: opts.diff, stable: opts.stable || 'My Stable', silks: opts.silks, home: opts.home || 'KY',
     cash: DIFF[opts.diff].cash, yr: START_YEAR, wk: 1, rep: 3, horses: [], stallions: [], trainers: [], news: [], fin: {},
     offers: [], entries: [], fields: {}, claims: [], consign: [], trophies: [], nextId: 1, seed: Math.floor(Math.random() * 1e9), market: [], mktAw: 0,
-    shares: [], road: null, v: 22, alumni: [], tut: { step: 0 }, tstats: {}, jstats: {}, realTrainers: opts.realTrainers !== false, saleLots: null, saleId: null, lastRep: null, history: [], pinned: {}
+    shares: [], road: null, v: 23, alumni: [], tut: { step: 0 }, tstats: {}, jstats: {}, realTrainers: opts.realTrainers !== false, saleLots: null, saleId: null, lastRep: null, history: [], pinned: {}
   };
   initTrainers(); initStallions(); initRivals();
   if (opts.diff === 'easy') {
@@ -2306,6 +2306,7 @@ function migrate() {
     for (const o of G.rivals || []) if (o.ys) { o.ys.e *= 0.5; o.ys.w *= 0.55; o.ys.gw = Math.round(o.ys.gw * 0.3); }
     delete G.saleLifts; G.v = 22;
   }
+  if (G.v < 23) { if (G.stars) for (const d of DIV_LIST) trimStars(d, s => s.pts * 100 + s.purse / 1e5 + s.q); G.v = 23; } // this season's leaders stay
   G.alumni = G.alumni || []; G.shares = G.shares || []; ensureRoad();
 }
 
@@ -2603,7 +2604,11 @@ function newStar(d) {
   let nm = genName(), k = 0; while (k++ < 20 && G.stars.some(z => z.name === nm)) nm = genName();
   return { id: 'st' + (G.nextId++), name: nm, div: d, owner: stakesOwner(), q: gauss(0, 4), age, sex: d.endsWith('F') ? 'F' : 'C', pts: 0, purse: 0, starts: 0, wins: 0, n: 0, last: -99 };
 }
-function topUpStars(d) { const n = G.stars.filter(s => s.div === d).length; for (let i = n; i < 4; i++) G.stars.push(newStar(d)); }
+const STARS = 4; // leading rivals per division
+function topUpStars(d) { const n = G.stars.filter(s => s.div === d).length; for (let i = n; i < STARS; i++) G.stars.push(newStar(d)); }
+// each spring's older divisions take in last year's best three-year-olds, so as many go to stud as arrive. (They used to pile up: twice as many
+// by the third season, which made the older dirt Grade 1s 3-4 points harder the longer a save was played)
+function trimStars(d, key = rnd) { const L = G.stars.filter(s => s.div === d); if (L.length <= STARS) return; const out = new Set(L.map(s => [key(s), s.id]).sort((a, b) => b[0] - a[0]).slice(STARS).map(x => x[1])); G.stars = G.stars.filter(s => !out.has(s.id)); }
 // a star's average day, against the race's par (the usual winner's figure). Set so the best of each division ends the year with a
 // real champion's record: about 40-45 points for the older dirt males and three-year-old colts, 25-35 elsewhere, a Horse of the Year near 50-60
 const STAR_OFF = { TM: 7.5, TF: 7.5, '2M': 3.5, '2F': 5, '3M': 4.5, '3F': 3, OM: 4.5, OF: 3.5, SM: 5, SF: 5.5 };
@@ -2698,8 +2703,8 @@ function rivalsYearEnd() {
   if (!G.rivals) return;
   G.ownerHist[G.yr] = standings().slice(0, 12).map(x => ({ n: x.n, e: Math.round(x.e), w: x.w, gw: x.gw, me: x.me }));
   const next = { '2M': '3M', '2F': '3F', '3M': 'OM', '3F': 'OF' };
-  G.stars = G.stars.filter(s => s.age < 7 && !(s.age >= 5 && rnd() < 0.5) && rnd() < 0.85).map(s => ({ ...s, age: s.age + 1, div: next[s.div] || s.div, pts: 0, purse: 0, n: 0, last: -99, q: s.q + (s.age <= 3 ? gauss(0.8, 1.5) : gauss(-0.5, 1.5)) }));
-  for (const d of DIV_LIST) if (d[0] !== '2') topUpStars(d);
+  G.stars = G.stars.filter(s => s.age < 7 && !(s.age >= 5 && rnd() < 0.5) && rnd() < 0.85).map(s => ({ ...s, age: s.age + 1, div: next[s.div] || s.div, pts: 0, purse: 0, n: 0, last: -99, q: s.q + gauss(s.age <= 3 ? 0 : -0.5, 1.5) })); // growing up is already in the races' pars
+  for (const d of DIV_LIST) { trimStars(d, () => rnd()); if (d[0] !== '2') topUpStars(d); }
   for (const o of G.rivals) o.ys = { e: 0, w: 0, st: 0, gw: 0, sw: 0 };
 }
 // names for auction bidders / buyers / claimants
